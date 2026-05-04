@@ -1,0 +1,32 @@
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+qwen2api-server
+*.test
+*.out
+go.work
+/tmp/
+
+# Environment
+.env
+!.env.example
+
+# Data (persisted at runtime)
+data/
+logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+vendor/
