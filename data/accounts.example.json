@@ -1,1 +1,1 @@
-[{"id":"account_01","api_key":"your_qwen_api_token_here","enabled":true}]
+[{"email":"your-qwen-email@example.com","password":"your-password","token":"your-bearer-token-from-browser-dev-tools","cookies":"","username":"your-qwen-username","status_code":"valid","last_error":"","consecutive_failures":0,"rate_limit_strikes":0}]
