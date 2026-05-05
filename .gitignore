@@ -15,7 +15,11 @@ go.work
 !.env.example
 
 # Data (persisted at runtime)
-data/
+data/*
+!data/.gitkeep
+!data/accounts.example.json
+!data/users.example.json
+!data/config.example.json
 logs/
 
 # IDE

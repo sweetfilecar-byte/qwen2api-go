@@ -1,0 +1,49 @@
+# fly.toml — Fly.io deployment config for qwen2api-go
+app = "qwen2api-go"
+primary_region = "sin"  # Singapore (gần VN, latency thấp)
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  LOG_LEVEL = "info"
+  ENGINE_MODE = "hybrid"
+  MAX_INFLIGHT = "1"
+  MAX_RETRIES = "3"
+  ACCOUNT_MIN_INTERVAL_MS = "1200"
+  REQUEST_JITTER_MIN_MS = "120"
+  REQUEST_JITTER_MAX_MS = "360"
+  RATE_LIMIT_BASE_COOLDOWN = "600"
+  RATE_LIMIT_MAX_COOLDOWN = "3600"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false  # Long-running server, không auto-stop
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "10s"
+    grace_period = "30s"
+    method = "get"
+    path = "/healthz"
+
+# Persistent volume cho data (accounts, users, config)
+[mounts]
+  source = "qwen2api_data"
+  destination = "/workspace/data"
+
+# Tối ưu: dùng shared-cpu-1x (256MB RAM) là đủ cho Go binary
+# Go binary 6.6MB + runtime ~15-30MB, thoải mái với 256MB
+[vm]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
+
+# Log stream
+[experimental]
+  allowed_public_ports = []
+  auto_rollback = true
